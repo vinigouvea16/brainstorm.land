@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { revalidateTag } from 'next/cache'
+import { revalidateTag, revalidatePath } from 'next/cache'
 
 export async function POST(request: NextRequest) {
   try {
@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
 
     // Revalidar cache
     revalidateTag('prismic')
+    revalidatePath('/', 'layout')
 
     return NextResponse.json({
       revalidated: true,
