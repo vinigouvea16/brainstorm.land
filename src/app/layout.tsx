@@ -52,11 +52,11 @@ export const metadata: Metadata = {
     title: 'Home | Brainstorm',
     description:
       'Brainstorm conecta você a um novo patamar de consciência e bem-estar.',
-    url: 'https://brainstorm-land.vercel.app/',
+    url: 'https://brainstorm.land',
     siteName: 'Brainstorm',
     images: [
       {
-        url: 'https://brainstorm-land.vercel.app/metadatabrainstorm.png',
+        url: 'https://brainstorm.land/metadatabrainstorm.png',
         width: 1200,
         height: 630,
         alt: 'Brainstorm - Expansão da Consciência',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: 'Brainstorm | Expansão da Consciência',
     description:
       'Brainstorm conecta você a um novo patamar de consciência e bem-estar.',
-    images: ['https://brainstorm-land.vercel.app/metadatabrainstorm.png'],
+    images: ['https://brainstorm.land/metadatabrainstorm.png'],
   },
 }
 
