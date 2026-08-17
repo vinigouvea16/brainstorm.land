@@ -1,0 +1,5 @@
+# Cartline purchase/identify events are handled on Shopify's side, not the frontend
+
+Cartline (Felipe's funnel tracker, see `packages/tracker/src/cartline.js` per its install doc) needs a `purchase` event fired on the order-confirmation page and an `identify` call carrying the customer's email, ideally before checkout. This storefront's checkout flow is a full redirect to Shopify's own hosted checkout (`checkoutUrl`, built in `src/contexts/cart-context.tsx`) — there is no in-app order-confirmation page, and no existing point in the frontend where a customer's email is captured before that redirect. `src/lib/analytics.ts` already has an unused `trackPurchase()` (never called anywhere) for the same reason: the GA4 integration hit this exact wall previously.
+
+Decision: the frontend implements `page_view`, `view_product`, `add_to_cart`, `remove_from_cart`, and `start_checkout` for Cartline. `purchase` and `identify` are left to Felipe's side, via a Shopify Customer Events pixel or an `orders/create` webhook — options his own install doc already anticipates for storefronts where "the frontend can't reach" those moments.
