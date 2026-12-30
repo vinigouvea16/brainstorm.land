@@ -50,10 +50,6 @@ export function middleware(request: NextRequest) {
       sameSite: 'lax',
       secure: process.env.NODE_ENV === 'production',
     })
-
-    console.log(
-      `Middleware: Região detectada e definida como ${region} (País: ${country})`
-    )
   }
 
   return response
